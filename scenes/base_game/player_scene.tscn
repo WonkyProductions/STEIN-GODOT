@@ -1,0 +1,110 @@
+[gd_scene load_steps=15 format=3 uid="uid://18slprgkmsvf"]
+
+[ext_resource type="Script" uid="uid://b4r147afpmo4y" path="res://scripts/base_game/player_controller.gd" id="1_fjhmc"]
+[ext_resource type="Texture2D" uid="uid://u1q378qbgauc" path="res://assets/player_parts/torso_sheet.png" id="2_pila1"]
+[ext_resource type="Texture2D" uid="uid://8l6pj2nb1li1" path="res://assets/player_parts/head_sheet.png" id="3_yb2bo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqap4"]
+atlas = ExtResource("2_pila1")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2c7ny"]
+atlas = ExtResource("2_pila1")
+region = Rect2(320, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jhex"]
+atlas = ExtResource("2_pila1")
+region = Rect2(640, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38am0"]
+atlas = ExtResource("2_pila1")
+region = Rect2(960, 0, 320, 320)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xfidv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pqap4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2c7ny")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jhex")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38am0")
+}],
+"loop": false,
+"name": &"torsos",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxd4c"]
+atlas = ExtResource("3_yb2bo")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8o0x"]
+atlas = ExtResource("3_yb2bo")
+region = Rect2(320, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pev8"]
+atlas = ExtResource("3_yb2bo")
+region = Rect2(640, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fytk8"]
+atlas = ExtResource("3_yb2bo")
+region = Rect2(960, 0, 320, 320)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_clacw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxd4c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8o0x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pev8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fytk8")
+}],
+"loop": false,
+"name": &"heads",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c5fk4"]
+size = Vector2(30, 10)
+
+[node name="player_scene" type="Node2D"]
+
+[node name="player" type="CharacterBody2D" parent="." node_paths=PackedStringArray("head_sprite", "torso_sprite")]
+script = ExtResource("1_fjhmc")
+dash_windup_duration = 0.02
+head_sprite = NodePath("player_parts/heads")
+torso_sprite = NodePath("player_parts/torsos")
+
+[node name="player_parts" type="Node2D" parent="player"]
+
+[node name="torsos" type="AnimatedSprite2D" parent="player/player_parts"]
+position = Vector2(0, 9)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_xfidv")
+animation = &"torsos"
+offset = Vector2(0, 62)
+
+[node name="heads" type="AnimatedSprite2D" parent="player/player_parts"]
+z_as_relative = false
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_clacw")
+animation = &"heads"
+
+[node name="player_collider" type="CollisionShape2D" parent="player"]
+position = Vector2(0, 50)
+shape = SubResource("RectangleShape2D_c5fk4")
+
+[node name="player_camera" type="Camera2D" parent="player"]
+zoom = Vector2(0.75, 0.75)

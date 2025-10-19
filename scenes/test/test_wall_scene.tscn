@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://cyvt13pc165of"]
+
+[ext_resource type="Texture2D" uid="uid://bmdwrsfv8togb" path="res://assets/environment_parts/test_wall_sprite.png" id="1_wu3so"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wu3so"]
+size = Vector2(184, 28)
+
+[node name="test_wall" type="Node2D"]
+
+[node name="wall" type="StaticBody2D" parent="."]
+
+[node name="wall_sprite" type="Sprite2D" parent="wall"]
+scale = Vector2(4, 4)
+texture = ExtResource("1_wu3so")
+offset = Vector2(0, -8.67)
+
+[node name="wall_collider" type="CollisionShape2D" parent="wall"]
+position = Vector2(0, 41)
+shape = SubResource("RectangleShape2D_wu3so")

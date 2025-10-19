@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://dr4t4xrt0v4o6"]
+
+[ext_resource type="PackedScene" uid="uid://18slprgkmsvf" path="res://scenes/base_game/player_scene.tscn" id="1_wvq6k"]
+[ext_resource type="PackedScene" uid="uid://cyvt13pc165of" path="res://scenes/test/test_wall_scene.tscn" id="2_4b6mq"]
+
+[node name="test_scene" type="Node2D"]
+
+[node name="player_scene" parent="." instance=ExtResource("1_wvq6k")]
+
+[node name="test_wall" parent="player_scene" instance=ExtResource("2_4b6mq")]
+position = Vector2(0, 192)
